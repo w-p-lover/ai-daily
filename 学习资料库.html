@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>$title</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #fefdfb;
+      --sidebar: #f0eef3;
+      --ink: #242236;
+      --muted: #585567;
+      --line: #ded9e4;
+      --accent: #584085;
+      --active: #e5dcf2;
+      --nav-width: 17rem;
+      font: 16px/1.65 "Segoe UI", "Microsoft YaHei UI", system-ui, sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body { margin: 0; color: var(--ink); background: var(--paper); }
+    a { color: var(--accent); text-underline-offset: 0.17em; }
+    a:hover { text-decoration-thickness: 2px; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .topbar { display: flex; align-items: center; gap: 1rem; min-height: 3.7rem; padding: 0 1.25rem; background: var(--paper); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 2; }
+    .brand { color: var(--ink); font-size: 1rem; font-weight: 750; text-decoration: none; display: inline-flex; align-items: center; gap: 0.65rem; }
+    .brand::before { content: ""; width: 1.1rem; height: 1.15rem; border: 2px solid var(--accent); border-radius: 3px; box-shadow: inset 3px 0 var(--active); }
+    .location { color: var(--muted); font-size: 0.8125rem; padding-inline-start: 1rem; border-inline-start: 1px solid var(--line); }
+    .catalog-button { display: none; margin-inline-start: auto; min-height: 2.4rem; border: 1px solid var(--line); border-radius: 5px; padding: 0 0.75rem; background: var(--sidebar); color: var(--ink); font: inherit; cursor: pointer; }
+    .shell { display: grid; grid-template-columns: var(--nav-width) minmax(0, 1fr); min-height: calc(100dvh - 3.7rem); }
+    .sidebar { align-self: start; position: sticky; top: 3.7rem; height: calc(100dvh - 3.7rem); overflow: auto; padding: 1rem 0.85rem; border-inline-end: 1px solid var(--line); background: var(--sidebar); }
+    .sidebar input { display: block; width: 100%; min-height: 2.45rem; padding: 0.4rem 0.65rem; background: var(--paper); border: 1px solid var(--line); border-radius: 6px; color: var(--ink); font: inherit; font-size: 0.875rem; }
+    .sidebar nav { margin-top: 1rem; }
+    .group-label { display: block; padding: 0 0.55rem 0.3rem; color: var(--muted); font-size: 0.8125rem; font-weight: 650; }
+    .quick { padding-bottom: 0.75rem; margin-bottom: 0.55rem; border-bottom: 1px solid var(--line); }
+    .doc-link, .sidebar summary { display: block; padding: 0.35rem 0.55rem; border-radius: 5px; color: var(--ink); font-size: 0.875rem; text-decoration: none; overflow-wrap: anywhere; }
+    .doc-link:hover, .sidebar summary:hover { background: var(--paper); }
+    .doc-link[aria-current="page"] { background: var(--active); color: var(--accent); font-weight: 750; }
+    .sidebar details > :is(details, a) { margin-inline-start: 0.7rem; }
+    .sidebar summary { display: list-item; cursor: pointer; font-weight: 700; }
+    .sidebar summary::marker { color: var(--accent); font-size: 0.75em; }
+    .sidebar details details summary { font-weight: 550; }
+    #empty { color: var(--muted); font-size: 0.875rem; padding-inline: 0.55rem; }
+    .reader { min-width: 0; width: 100%; max-width: 75rem; margin-inline: auto; display: grid; grid-template-columns: minmax(0, 49rem) 12rem; align-items: start; gap: clamp(1.5rem, 4vw, 4rem); padding: 2.75rem clamp(1.5rem, 4vw, 3.75rem) 4rem; }
+    .article { min-width: 0; overflow-wrap: anywhere; }
+    .article h1 { font-size: clamp(1.8rem, 3vw, 2.45rem); line-height: 1.24; letter-spacing: -0.025em; margin: 0 0 1.1rem; text-wrap: balance; }
+    .article h2 { margin: 2rem 0 0.7rem; padding-top: 0.8rem; border-top: 1px solid var(--line); font-size: 1.35rem; line-height: 1.4; }
+    .article h3 { margin: 1.55rem 0 0.4rem; font-size: 1.1rem; }
+    .article :is(h1, h2, h3, h4, h5, h6) { scroll-margin-top: 4.7rem; }
+    .article p { margin: 0.65rem 0 0.9rem; }
+    .article ul, .article ol { padding-inline-start: 1.55rem; }
+    .article li + li { margin-top: 0.35rem; }
+    .article code { font: 0.88em Consolas, monospace; padding: 0.08em 0.3em; border-radius: 3px; background: #f0ecf3; }
+    .article pre { padding: 1rem; background: #f0ecf3; border-radius: 6px; overflow: auto; }
+    .article pre code { padding: 0; }
+    .article table { display: block; max-width: 100%; overflow: auto; border-collapse: collapse; font-size: 0.9rem; margin-block: 1rem; }
+    .article :is(th, td) { padding: 0.5rem 0.7rem; border: 1px solid var(--line); vertical-align: top; min-width: 6rem; }
+    .article th { background: var(--sidebar); text-align: start; }
+    .article blockquote { margin: 1rem 0; padding: 0.1rem 0.95rem; border-inline-start: 3px solid var(--line); color: var(--muted); }
+    .article img { max-width: 100%; height: auto; }
+    .article details { border-block: 1px solid var(--line); margin-block: 1rem; padding: 0.55rem 0.25rem; }
+    .article summary { color: var(--accent); font-weight: 650; cursor: pointer; }
+    .unlinked { color: var(--muted); }
+    .outline { position: sticky; top: 5.25rem; max-height: calc(100dvh - 6rem); overflow: auto; padding: 0.3rem 0 0.4rem 0.9rem; border-inline-start: 1px solid var(--line); font-size: 0.8125rem; }
+    .outline p { margin: 0 0 0.45rem; font-weight: 750; }
+    .outline a { display: block; color: var(--muted); padding-block: 0.25rem; text-decoration: none; }
+    .outline a:hover { color: var(--accent); text-decoration: underline; }
+    @media (max-width: 68rem) {
+      .reader { grid-template-columns: minmax(0, 1fr); max-width: 56rem; }
+      .outline { display: none; }
+    }
+    @media (max-width: 46rem) {
+      .topbar { padding-inline: 1rem; }
+      .location { display: none; }
+      .catalog-button { display: block; }
+      .shell { display: block; }
+      .sidebar { display: none; position: static; height: auto; max-height: 65dvh; border-inline-end: 0; border-bottom: 1px solid var(--line); }
+      .sidebar.is-open { display: block; }
+      .reader { padding: 1.65rem 1rem 3rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/">项目资料库</a>
+    <span class="location">$breadcrumbs</span>
+    <button class="catalog-button" type="button" aria-controls="sidebar" aria-expanded="false">目录</button>
+  </header>
+  <div class="shell">
+    <aside class="sidebar" id="sidebar">
+      <input id="search" type="search" placeholder="搜索资料标题" aria-label="搜索资料标题" autocomplete="off">
+      <nav aria-label="资料目录">$directory</nav>
+      <p id="empty" role="status" hidden>没有匹配的资料</p>
+    </aside>
+    <main class="reader">
+      <article class="article">$body</article>
+      <nav class="outline" aria-label="本页目录" $outline_hidden><p>本页目录</p>$outline</nav>
+    </main>
+  </div>
+  <script>
+    const sidebar = document.querySelector('#sidebar');
+    const search = document.querySelector('#search');
+    const empty = document.querySelector('#empty');
+    const catalogButton = document.querySelector('.catalog-button');
+    const groups = Array.from(sidebar.querySelectorAll('details'));
+    const links = Array.from(sidebar.querySelectorAll('.doc-link'));
+    let originalExpansion = null;
+
+    catalogButton.addEventListener('click', () => {
+      const expanded = sidebar.classList.toggle('is-open');
+      catalogButton.setAttribute('aria-expanded', expanded);
+      if (expanded) search.focus();
+    });
+
+    search.addEventListener('input', () => {
+      const term = search.value.toLocaleLowerCase().trim();
+      if (term && !originalExpansion) originalExpansion = groups.map(group => group.open);
+      for (const link of links) {
+        link.hidden = Boolean(term) && !link.textContent.toLocaleLowerCase().includes(term);
+      }
+      groups.forEach((group, index) => {
+        const matched = Boolean(group.querySelector('.doc-link:not([hidden])'));
+        group.hidden = Boolean(term) && !matched;
+        if (term) group.open = matched;
+        else if (originalExpansion) group.open = originalExpansion[index];
+      });
+      if (!term) originalExpansion = null;
+      sidebar.querySelector('.quick').hidden = !sidebar.querySelector('.quick .doc-link:not([hidden])');
+      empty.hidden = !term || links.some(link => !link.hidden);
+    });
+  </script>
+</body>
+</html>
